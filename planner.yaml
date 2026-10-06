@@ -1,0 +1,31 @@
+action_type: waypoints
+rate_hz: 3
+sensor_needs: [image]
+controls_orientation: false
+goal_inputs: [pose, instruction]
+signals: []
+
+chunk:
+  execute_s: 0.333
+  lookahead_m: 0.5
+  speed_mps: 0.3
+
+depends:
+  global_plan: false
+
+config:
+  device: cuda
+
+observations:
+  aliases: {}
+
+  datasources:
+    robot_pose:
+      type: RobotPoseTFGenerator
+      params: {}
+
+    camera:
+      type: sensor_msgs/Image
+      params:
+        sensor: image
+        output_size: [224, 224]

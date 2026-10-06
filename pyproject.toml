@@ -1,0 +1,41 @@
+[project]
+name = "arena_planners_omnivla"
+version = "0.0.0"
+description = "OmniVLA planner adapter for arena_planners bridge."
+requires-python = ">=3.10"
+dependencies = [
+    "arena_planners",
+    "torch>=2.14",
+    "torchvision",
+    "transformers",
+    "tokenizers==0.19.1",
+    "timm==0.9.16",
+    "huggingface_hub>=0.19.3,<1.0",
+    "accelerate",
+    "safetensors",
+    "numpy",
+    "pillow",
+    "pyyaml",
+]
+
+[tool.uv.sources]
+arena_planners = { git = "https://github.com/arena-planners/arena_planners.git", branch = "jazzy", subdirectory = "arena_planners" }
+transformers = { git = "https://github.com/moojink/transformers-openvla-oft.git", rev = "bc339d9ad707454c0c115970db43c260067c61ab" }
+
+[tool.setuptools]
+packages = []
+py-modules = []
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["omnivla_model"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["omnivla_model"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
